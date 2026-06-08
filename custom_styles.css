@@ -1,0 +1,202 @@
+/* Custom Styles for Coffee Shop Stock Prediction System */
+/* Global Styles */
+:root {
+    --primary-color: #6f4e37; /* Coffee Brown */
+    --secondary-color: #a0522d; /* Sienna */
+    --accent-color: #f4a261; /* Sandy Brown */
+    --text-color: #333;
+    --light-bg: #f8f9fa;
+    --dark-bg: #343a40;
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.primary-text {
+    color: var(--primary-color);
+}
+
+.second-text {
+    color: var(--secondary-color);
+}
+
+/* Layout Structure */
+.page-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    width: 260px;
+    background: #1e1b1a;
+    color: white;
+    flex-shrink: 0;
+    transition: margin-left 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-toggled .sidebar {
+    margin-left: -260px;
+}
+
+.main-panel {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        position: fixed;
+        height: 100vh;
+        margin-left: -260px;
+        left: 0;
+    }
+    .sidebar-toggled .sidebar {
+        margin-left: 0;
+    }
+}
+
+/* Component Styles */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 40px;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.content-padding {
+    padding: 35px 50px;
+    flex: 1;
+    position: relative;
+    z-index: 5;
+}
+
+@media (max-width: 768px) {
+    .topbar { padding: 15px 20px; }
+    .content-padding { padding: 20px; }
+}
+
+.brand {
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 30px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    color: #d4a373;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 25px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar-item:hover, .sidebar-item.active {
+    background: rgba(212, 163, 115, 0.1);
+    color: #d4a373;
+}
+
+.sidebar-item.active {
+    background: linear-gradient(135deg, #d4a373 0%, #a9746e 100%);
+    color: white;
+}
+
+/* Login Page Styles */
+.login-page {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.auth-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 1;
+}
+
+.logo-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: -1;
+    opacity: 0.1; /* Membuatnya transparan */
+    pointer-events: none;
+}
+
+.logo-img {
+    width: 70%; 
+    height: auto;
+    object-fit: contain;
+}
+
+.header h1, .header p, .tabs, .tab-content {
+    position: relative;
+    z-index: 5; /* Memastikan konten tetap di atas logo */
+}
+
+.header p {
+    color: #64748b;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Tab logic */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.tabs { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid #f1f5f9; }
+.tab-btn { flex: 1; padding: 0.75rem; border: none; background: none; font-weight: 600; color: #94a3b8; cursor: pointer; transition: all 0.3s ease; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+.tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+
+/* Utility Classes */
+.shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important; }
+.rounded-xl { border-radius: 1.5rem !important; }
+.card { background: white; border-radius: 20px; border: 1px solid #f1f5f9; }
